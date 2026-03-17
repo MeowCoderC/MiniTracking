@@ -1,0 +1,29 @@
+{
+  "name": "mini-tracking",
+  "version": "1.0.0",
+  "description": "Mini Game Tracking Application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "prebuild": "taskkill /f /im mini-tracking.exe 2>nul & taskkill /f /im electron.exe 2>nul & rd /s /q dist 2>nul & rem",
+    "build": "electron-builder"
+  },
+  "keywords": [],
+  "author": "MiniTracking User",
+  "license": "ISC",
+  "build": {
+    "appId": "com.minitracking.app",
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}

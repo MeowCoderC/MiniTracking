@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- Auth Section -->
+  <div id="authSection" class="auth-section">
+    <div class="auth-header">
+      <h2>Welcome Back!</h2>
+      <p>Login to sync your tracking data.</p>
+    </div>
+    <div id="loginForm" class="auth-form">
+      <div class="input-wrapper">
+        <input type="text" id="usernameInput" placeholder="Enter username / email prefix">
+        <span class="email-suffix">@gmail.com</span>
+      </div>
+      <input type="password" id="passwordInput" placeholder="Enter your password">
+      <div class="auth-buttons">
+        <button id="loginBtn" class="primary-btn">Enter App</button>
+      </div>
+      <p id="forgotPasswordBtn" class="forgot-password">Forgot password?</p>
+      <div id="authError" class="auth-error"></div>
+    </div>
+  </div>
+
+  <!-- Main App (Hidden until login) -->
+  <div id="mainApp" style="display: none;">
+    <div id="userInfo" class="user-info">
+      <div class="user-profile">
+        <label for="avatarInput" class="avatar-label" title="Click to change avatar">
+          <img id="userAvatarImg" src="https://ui-avatars.com/api/?name=User&background=8b5cf6&color=fff" alt="Avatar" class="avatar-img">
+          <div class="avatar-overlay">+</div>
+        </label>
+        <input type="file" id="avatarInput" accept="image/*" hidden>
+        
+        <div class="name-container">
+          <span id="userEmailDisplay"></span>
+          <span id="editNameBtn" class="edit-icon" title="Edit Name">✏️</span>
+        </div>
+      </div>
+      <div class="user-actions">
+        <label class="auto-start-label" style="display: flex; align-items: center; gap: 5px; color: white; cursor: pointer; font-size: 14px;">
+          <input type="checkbox" id="autoStartCheckbox"> Launch with Windows
+        </label>
+        <button id="changePasswordBtn" class="secondary-btn small-btn">🔑 Change Password</button>
+        <button id="logoutBtn" class="secondary-btn small-btn">Logout</button>
+      </div>
+    </div>
+
+    <hr class="auth-divider">
+
+    <h1>Mini Tracking</h1>
+
+    <button id="addGameBtn">+ Create Game</button>
+
+    <div id="gameList"></div>
+  </div>
+</div>
+
+<!-- Custom Prompt/Confirm Modal (replaces browser prompt/confirm blocked by Electron) -->
+<div id="customModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#1e1e2e; border:1px solid #444; border-radius:12px; padding:24px; min-width:320px; max-width:480px; box-shadow:0 8px 32px rgba(0,0,0,0.5);">
+    <p id="modalMessage" style="color:#e0e0e0; font-size:15px; margin:0 0 16px 0; line-height:1.5;"></p>
+    <input id="modalInput" type="text" style="display:none; width:100%; padding:8px 12px; border-radius:8px; border:1px solid #555; background:#2a2a3e; color:#fff; font-size:14px; box-sizing:border-box; margin-bottom:16px;" />
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button id="modalCancelBtn" style="padding:8px 20px; border-radius:8px; border:1px solid #555; background:transparent; color:#aaa; cursor:pointer; font-size:14px;">Cancel</button>
+      <button id="modalOkBtn" style="padding:8px 20px; border-radius:8px; border:none; background:#8b5cf6; color:#fff; cursor:pointer; font-size:14px; font-weight:600;">OK</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
